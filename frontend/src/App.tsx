@@ -25,8 +25,9 @@ import {
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [selectedBounty, setSelectedBounty] = useState<any>(null);
 
-  const handleCardClick = (card) => {
+  const handleCardClick = (card: { id: string; link?: string }) => {
   if (card.link) {
     window.open(card.link, '_blank');        // external target (e.g. Telegram)
   } else {
@@ -44,6 +45,16 @@ function App() {
       gradient: 'from-[#000384] to-[#8484a4]',
       featured: true,
       stats: '847 Active'
+    },
+    {
+      id: 'bounties',
+      title: 'Bounties',
+      subtitle: 'Find tasks. Earn rewards.',
+      icon: Zap,
+      image: 'https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/share/1f911.jpg',
+      description: 'Ship contributions and get paid.',
+      gradient: 'from-[#000384] via-[#8484a4] to-[#000384]',
+      stats: '1 Active'
     },
     {
       id: 'research',
@@ -270,6 +281,78 @@ const researchPapers = [
     { label: 'Builders', value: '100+', icon: Globe }
   ];
 
+  // simple placeholder bounty list
+  const bounties = [
+    {
+      id: 'eigencloud-eigen-analytics',
+      title: '$EIGEN Deep-Dive Content Bounty',
+      org: 'EigenCloud',
+      reward: '1,000 USDC',
+      comments: 0,
+      dueIn: 'Deadline: TBA',
+      status: 'Open',
+      logo: 'https://pbs.twimg.com/profile_images/1944794158931095552/R98nm3La_400x400.jpg',
+      aboutOrg:
+        'EigenCloud is a verifiable cloud computing platform that empowers developers to build powerful crypto apps on any chain, powered by Ethereum’s security. By leveraging shared security and advanced programmability, it serves as the infrastructure backbone for the Eigen ecosystem, enabling high-flexibility staking, data availability, and intersubjective forking, all powered by the $EIGEN token.',
+      aboutBounty:
+        'The $EIGEN token is at the heart of EigenCloud. To spotlight this, we are launching a members‑only bounty for creators to dive into $EIGEN\'s analytics, tech, and ecosystem role. We will reward content that educates CT on why $EIGEN is foundational to Web3 infra, using data, stats, and technical insights to make complex ideas accessible.',
+      mission:
+        'Become an expert on the $EIGEN token and summarize your findings in engaging CT content focused on analysis over hype.',
+      scope: [
+        'Beta play to ETH — correlations, token dynamics, why some view $EIGEN as ETH‑scaled; include on‑chain data.',
+        'Infra backbone — how $EIGEN powers EigenCloud’s infra layer, connecting restaking, AVSs, and the verifiable cloud.',
+        'Big tech analogy — position EigenCloud as the Google Cloud/AWS of Web3 using stats and ecosystem growth.',
+        'Programmability & forking — higher flexibility, intersubjective forking, and how it differs from other ecosystems.',
+        'Analytics — on‑chain stats, technical charts, growth data: adoption, token usage, role across the ecosystem.'
+      ],
+      formats:
+        'Twitter/X threads (5+ tweets), videos, or articles — analytical and CT‑native.',
+      submissionRequirements: [
+        'Language: English only.',
+        'Content length: threads 5+ tweets; articles/videos detailed yet concise.',
+        'Visuals: charts/screens, e.g., DeFiLlama or EigenEconomy dashboards.',
+        'Submission: post on X and tag @EigenCloud & @eigentribe; submit link via form.',
+        'Eligibility: Elites only.'
+      ],
+      evaluationCriteria: [
+        'Quality & Clarity — well‑structured, approachable; bonus for tasteful humor/analogies.',
+        'Creativity — unique formats/hooks that encourage sharing.',
+        'Originality — fresh, research‑backed insights.',
+        'Engagement — impressions and organic interactions.',
+        'Asset Quality — research‑driven analytics and visuals.'
+      ],
+      depthChecklist: [
+        'Explain $EIGEN as the universal intersubjective work token background.',
+        'Cover programmability, forking mechanics, and how it powers AVSs/apps.',
+        'Be a one‑stop resource for tech and stats.',
+        'Include real analytics (TVL, usage, growth) with evidence‑based insights.',
+        'Compare to other ecosystems and highlight unique strengths in infra/adoption.',
+        'Explain how $EIGEN powers the EigenCloud stack and broader ecosystem.'
+      ],
+      writingStyle: [
+        'Easy and fun to read.',
+        'Accessible to newcomers and technical audiences.',
+        'Educational, analytical, neutral, and community‑driven.'
+      ],
+      resources: [
+        { label: 'EIGEN: The Universal Intersubjective Work Token', href: '#' },
+        { label: 'EigenCloud: Build Powerful Crypto Apps on Any Chain', href: '#' },
+        { label: 'General Analytics on EIGEN', href: '#' },
+        { label: '$EIGEN Usage in Protocols', href: '#' },
+        { label: 'How $EIGEN Powers the Verifiable Cloud', href: '#' },
+        { label: 'EigenEconomy', href: '#' },
+        { label: 'EigenCloud AVS Ecosystem', href: '#' },
+        { label: 'EigenCloud Apps Ecosystem', href: '#' },
+        { label: 'EigenCloud Media Assets', href: '#' },
+        { label: 'EigenTribe Telegram', href: '#' }
+      ],
+      rewardsTotal: '1,000 USDC',
+      terms:
+        'Participation is voluntary. Bounties are for learning and contribution; not full‑time jobs or project engagements. Sponsored by EigenTribe.',
+      deadline: 'Deadline: TBA'
+    }
+  ];
+
   const renderContentPage = (pageId: string, title: string, data: any[], renderItem: (item: any, index: number) => JSX.Element) => (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -312,6 +395,169 @@ const researchPapers = [
         </div>
       </div>
     ));
+  }
+
+  if (currentPage === 'bounties') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="max-w-5xl mx-auto px-6 py-12">
+          <button 
+            onClick={() => setCurrentPage('home')}
+            className="flex items-center space-x-2 text-[#000384] hover:text-[#8484a4] mb-8 transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>Back to Home</span>
+          </button>
+
+          <div className="mb-8">
+            <h1 className="text-5xl font-bold text-black mb-4">Bounties</h1>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#000384] to-[#8484a4] rounded-full"></div>
+          </div>
+
+          <div className="space-y-4">
+            {bounties.map((bounty) => (
+              <button
+                key={bounty.id}
+                onClick={() => { setSelectedBounty(bounty); setCurrentPage('bountyDetail'); }}
+                className="w-full bg-white rounded-2xl border border-gray-200 p-5 text-left hover:shadow-lg hover:border-[#8484a4] transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 flex items-center justify-center">
+                      <img src={bounty.logo} alt={bounty.org} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-lg font-semibold text-black">{bounty.title}</h3>
+                      </div>
+                      <div className="flex items-center gap-3 text-sm text-[#8484a4] mt-1">
+                        <span className="text-[#000384] font-medium">{bounty.org}</span>
+                        <span className="mx-1">|</span>
+                        <span>{bounty.dueIn}</span>
+                        <span className="mx-1">|</span>
+                        <span className="flex items-center gap-1"><MessageCircle className="w-3 h-3" /> {bounty.comments}</span>
+                        <span className="mx-1">|</span>
+                        <span className="inline-flex items-center gap-1 text-green-700 bg-green-100 px-2 py-0.5 rounded-full text-xs">● Open</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-[#000384] font-bold">
+                    <span>{bounty.reward}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentPage === 'bountyDetail' && selectedBounty) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="max-w-4xl mx-auto px-6 py-12">
+          <button 
+            onClick={() => setCurrentPage('bounties')}
+            className="flex items-center space-x-2 text-[#000384] hover:text-[#8484a4] mb-8 transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>Back to Bounties</span>
+          </button>
+
+          <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
+            <div className="flex items-start gap-4 mb-6">
+              <div className="w-14 h-14 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                <img src={selectedBounty.logo} alt={selectedBounty.org} className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1">
+                <h1 className="text-2xl md:text-3xl font-bold text-black">{selectedBounty.title}</h1>
+                <div className="flex flex-wrap items-center gap-3 text-sm text-[#8484a4] mt-2">
+                  <span className="text-[#000384] font-medium">{selectedBounty.org}</span>
+                  <span className="inline-flex items-center gap-1 bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs">● Open</span>
+                  <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {selectedBounty.dueIn}</span>
+                  <span className="flex items-center gap-1"><MessageCircle className="w-3 h-3" /> {selectedBounty.comments} comments</span>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-xs text-[#8484a4]">Reward</div>
+                <div className="text-[#000384] font-extrabold text-xl">{selectedBounty.reward}</div>
+              </div>
+            </div>
+
+            <div className="prose prose-sm max-w-none text-gray-700">
+              <h3 className="text-black text-lg font-semibold mb-2">About EigenCloud</h3>
+              <p className="mb-4">{selectedBounty.aboutOrg}</p>
+
+              <h3 className="text-black text-lg font-semibold mb-2">About the Bounty</h3>
+              <p className="mb-4">{selectedBounty.aboutBounty}</p>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Your Mission</h3>
+              <p className="mb-4">{selectedBounty.mission}</p>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Scope</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.scope.map((s: string, i: number) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Formats</h3>
+              <p className="mb-4">{selectedBounty.formats}</p>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Submission Requirements</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.submissionRequirements.map((s: string, i: number) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Evaluation Criteria</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.evaluationCriteria.map((s: string, i: number) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Depth Checklist</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.depthChecklist.map((s: string, i: number) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Writing Style</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.writingStyle.map((s: string, i: number) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Resources</h3>
+              <ul className="list-disc pl-5 mb-4">
+                {selectedBounty.resources.map((r: { label: string; href: string }, i: number) => (
+                  <li key={i}><a className="text-[#000384] hover:underline" href={r.href} target="_blank" rel="noreferrer">{r.label}</a></li>
+                ))}
+              </ul>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Reward</h3>
+              <p className="mb-4 font-semibold text-black">Total Pool: {selectedBounty.rewardsTotal}</p>
+
+              <h3 className="text-black text-lg font-semibold mb-2">Terms</h3>
+              <p className="mb-4">{selectedBounty.terms}</p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button className="inline-flex items-center gap-2 bg-[#000384] text-white px-4 py-2 rounded-xl hover:bg-[#0a2a86] transition-colors">
+                <Zap className="w-4 h-4" /> Start / Submit
+              </button>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (currentPage === 'research') {
